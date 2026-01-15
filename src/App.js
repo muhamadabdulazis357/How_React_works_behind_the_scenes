@@ -2,16 +2,19 @@ import { useState } from "react";
 
 const content = [
   {
-    title: "Pendidikan Berkualitas",
-    body: "Mendapatkan pendidikan yang baik dan relevan dengan minat dan tujuan karir Anda adalah langkah pertama menuju sukses. Ini membantu membangun fondasi pengetahuan dan keterampilan yang diperlukan.",
+    id: 1,
+    title: "Quality Education",
+    body: "Getting a good education that is relevant to your interests and career goals is the first step towards success. It helps build the foundation of knowledge and skills needed.",
   },
   {
-    title: "Kerja Keras dan Konsistensi",
-    body: "Kerja keras, dedikasi, dan konsistensi adalah kunci untuk mencapai tujuan. Tetap fokus pada upaya Anda, terus belajar, dan tidak mudah menyerah adalah bagian penting dari perjalanan menuju sukses.",
+    id: 2,
+    title: "Hard Work and Consistency",
+    body: "Hard work, dedication, and consistency are the keys to achieving your goals. Staying focused on your efforts, continuing to learn, and not giving up easily are important parts of the journey to success.",
   },
   {
-    title: "Networking dan Kolaborasi",
-    body: "Membangun hubungan dengan orang lain di bidang Anda, belajar dari mereka, dan bekerja sama dalam proyek-proyek yang relevan dapat membuka pintu untuk peluang baru dan memperluas jaringan profesional Anda.",
+    id: 3,
+    title: "Networking and Collaboration",
+    body: "Building relationships with others in your field, learning from them, and collaborating on relevant projects can open doors to new opportunities and expand your professional network.",
   },
 ];
 
@@ -36,10 +39,16 @@ function Tabbed({ content }) {
       </div>
 
       {activeTab <= 2 ? (
-        <TabContent item={content.at(activeTab)} />
+        <TabContent
+          item={content.at(activeTab)}
+          key={content.at(activeTab).id}
+        />
       ) : (
         <AnotherTabContent />
       )}
+
+      {/* {AnotherTabContent({ item: content.at(activeTab) })} */}
+      {/* {TabContent({ item: content.at(activeTab) })} */}
     </div>
   );
 }
@@ -59,8 +68,40 @@ function TabContent({ item }) {
   const [showDetails, setShowDetails] = useState(true);
   const [likes, setLikes] = useState(0);
 
+  console.log("Render");
+
   function handleInc() {
-    setLikes(likes + 1);
+    setLikes((likes) => likes + 1);
+  }
+
+  function handleLikes() {
+    // setLikes(likes + 1);
+    // setLikes(likes + 1); //2
+    // setLikes(likes + 1); //3
+
+    // setLikes((likes) => likes + 1);
+    // setLikes((likes) => likes + 1);
+    // setLikes((likes) => {
+    //   const lastLikes = likes + 1;
+    //   console.log(lastLikes);
+    //   return lastLikes;
+    // });
+
+    // console.log(likes);
+
+    handleInc();
+    handleInc();
+    handleInc();
+  }
+
+  function handleUndo() {
+    setShowDetails(true);
+    setLikes(0);
+    console.log(showDetails, likes);
+  }
+
+  function handleUndoLater() {
+    setTimeout(handleUndo, 2000);
   }
 
   return (
@@ -70,19 +111,19 @@ function TabContent({ item }) {
 
       <div className="tab-actions">
         <button onClick={() => setShowDetails((h) => !h)}>
-          {showDetails ? "Sembunyikan" : "Tampilkan"} Isi
+          {showDetails ? "Hide" : "Show"} Details
         </button>
 
         <div className="hearts-counter">
           <span>{likes} 👍</span>
           <button onClick={handleInc}>+1</button>
-          <button>+3</button>
+          <button onClick={handleLikes}>+3</button>
         </div>
       </div>
 
       <div className="tab-undo">
-        <button>Batal</button>
-        <button>Batal dalam 2d</button>
+        <button onClick={handleUndo}>Undo</button>
+        <button onClick={handleUndoLater}>Undo in 2s</button>
       </div>
     </div>
   );
@@ -91,11 +132,14 @@ function TabContent({ item }) {
 function AnotherTabContent() {
   return (
     <div className="tab-content">
-      <h4>Saya adalah tab yg berbeda, jadi data pada State akan hilang 💣</h4>
+      <h4>I am a different tab, so the state data will be lost 💣</h4>
       <p>
-        Pada saat kamu kembali ke tab yang memiliki data, maka akan hilang dan
-        mulai dari awal.
+        When you return to a tab that has data, it will be lost and start from
+        the beginning.
       </p>
     </div>
   );
 }
+
+// console.log(<AnotherTabContent item={123} />);
+// console.log(AnotherTabContent());
